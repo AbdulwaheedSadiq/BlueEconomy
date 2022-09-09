@@ -32,6 +32,6 @@ public class LoanBoat {
     private FishermansGroup fishermansGroup;
 
     @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "fistboat_id",referencedColumnName = "fistboat_id")
-    private FishBoats fishBoats;
+    @JoinColumn(name = "boat_id",referencedColumnName = "boat_id")
+    private Boats Boats;
 }

@@ -25,7 +25,9 @@ public class Boats {
     private String gpsSerialNumber;
     private String lifeJacketNumber;
     private String boatLength;
+    @Column(nullable = false)
     private Integer numberOfAnchor;
+    @Column(nullable = false)
     private Integer numberOfRope;
     private String status;
 
