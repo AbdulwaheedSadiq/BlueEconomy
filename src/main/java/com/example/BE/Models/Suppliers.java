@@ -30,4 +30,10 @@ public class Suppliers {
     private String physicalAddress;
     private String fromWhere;
     private String phoneNumber;
+    private String dob;
+    private String email;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "login_id",referencedColumnName = "login_id")
+    private Login login;
 }

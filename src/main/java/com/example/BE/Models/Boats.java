@@ -25,12 +25,9 @@ public class Boats {
     private String gpsSerialNumber;
     private String lifeJacketNumber;
     private String boatLength;
-    private long numberOfAnchor;
-    private long numberOfRope;
-    private String supplierName;
-    private String region;
-    private String district;
-    private String island;
+    private Integer numberOfAnchor;
+    private Integer numberOfRope;
+    private String status;
 
 
 }
