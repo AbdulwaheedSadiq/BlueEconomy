@@ -2,6 +2,7 @@ package com.example.BE.Controllers;
 
 import com.example.BE.Models.FishBoats;
 import com.example.BE.Models.Suppliers;
+import com.example.BE.Request.FishBoatsReq;
 import com.example.BE.Services.FishBoatsServices;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -23,8 +24,8 @@ public class FishBoatsController {
     }
 
     @PostMapping("/insertFishBoats")
-    public ResponseEntity<FishBoats> insertFishBoats(@RequestBody FishBoats fishBoats){
-        FishBoats fishBoats1 = fishBoatsServices.insertFishBoats(fishBoats);
+    public ResponseEntity<FishBoats> insertFishBoats(@RequestBody FishBoatsReq fishBoatsR){
+        FishBoats fishBoats1 = fishBoatsServices.insertFishBoats(fishBoatsR);
         return new ResponseEntity<>(fishBoats1, HttpStatus.CREATED);
     }
 
