@@ -1,6 +1,5 @@
 package com.example.BE.Controllers;
 
-import com.example.BE.Models.Boats;
 import com.example.BE.Models.LoanBoat;
 import com.example.BE.Services.LoanBoatServices;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,9 +20,15 @@ private LoanBoatServices loanBoatServices;
         this.loanBoatServices = loanBoatServices;
     }
 
+//    @PostMapping("/insertLoanBoats")
+//    public ResponseEntity<LoanBoat> insertBoats(@RequestBody LoanBoat boats){
+//        LoanBoat boats1 = loanBoatServices.insertLoanBoat(boats);
+//        return new ResponseEntity<>(boats1, HttpStatus.CREATED);
+//    }
+
     @PostMapping("/insertLoanBoats")
-    public ResponseEntity<LoanBoat> insertBoats(@RequestBody LoanBoat boats){
-        LoanBoat boats1 = loanBoatServices.insertLoanBoat(boats);
+    public ResponseEntity<String> insertBoats(@RequestBody LoanBoat boats){
+       String boats1 = loanBoatServices.insertLoanBoat(boats);
         return new ResponseEntity<>(boats1, HttpStatus.CREATED);
     }
 

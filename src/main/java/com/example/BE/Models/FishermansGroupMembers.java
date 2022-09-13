@@ -24,6 +24,7 @@ public class FishermansGroupMembers {
     private String groupMembersFirstname;
     private String groupMembersMiddlename;
     private String groupMembersLastname;
+    private String gender;
     private String groupMembersPosition;
     private String groupMembersZMAnumber;
 

@@ -25,9 +25,12 @@ public class Boats {
     private String gpsSerialNumber;
     private String lifeJacketNumber;
     private String boatLength;
-    @Column(nullable = false)
+    private String type;
+    @Column(name = "boat_value",nullable = true)
+    private Integer cost;
+    @Column(name = "number_of_anchor",nullable = true)
     private Integer numberOfAnchor;
-    @Column(nullable = false)
+    @Column(name = "number_of_rope",nullable = true)
     private Integer numberOfRope;
     private String status;
 

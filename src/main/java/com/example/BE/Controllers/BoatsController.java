@@ -24,7 +24,7 @@ public class BoatsController {
 
     @PostMapping("/insertBoats")
     public ResponseEntity<Boats> insertBoats(@RequestBody Boats boats){
-        Boats boats1 = boatServices.insertBoats(boats);
+        Boats boats1 = boatServices.insertMwaniBoats(boats);
         return new ResponseEntity<>(boats1, HttpStatus.CREATED);
     }
 

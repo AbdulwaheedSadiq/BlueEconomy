@@ -19,6 +19,7 @@ public class PaymentsServices {
     }
 
     public Payments insertPayments(Payments payments){
+
         return paymentsRepos.save(payments);
     }
 

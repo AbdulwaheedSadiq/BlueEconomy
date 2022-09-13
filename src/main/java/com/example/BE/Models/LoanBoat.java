@@ -1,5 +1,6 @@
 package com.example.BE.Models;
 
+import io.swagger.v3.oas.annotations.Parameters;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -25,13 +26,27 @@ public class LoanBoat {
     private String boatCodeNumberGenerated;
     private String status;
     private String date;
-    private String CreditCost;
+    @Column(nullable = true)
+    private Integer creditCost;
+    private String hiredBy;
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(nullable = true)
+    private int myNumber;
+//    @GeneratedValue
+//    @GenericGenerator(name = "sequence_generator",
+//            strategy = "org.hibernate.id.enhanced.SequenceStyleGenerator",
+//            parameters = {
+//            @org.hibernate.annotations.Parameter(name = "sequence_name", value = "reader_sequence"),
+//                    @org.hibernate.annotations.Parameter(name = "initial_value", value = "10"),
+//                    @org.hibernate.annotations.Parameter(name = "increment_size",value = "1")
+//    })
+//    private long myNumber;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.MERGE)
     @JoinColumn(name = "fishermansGroup_id",referencedColumnName = "fishermansGroup_id")
     private FishermansGroup fishermansGroup;
 
-    @OneToOne(cascade = CascadeType.ALL)
+    @OneToOne(cascade = CascadeType.MERGE)
     @JoinColumn(name = "boat_id",referencedColumnName = "boat_id")
     private Boats Boats;
 }
