@@ -30,11 +30,11 @@ public class FishBoatsServices {
 
         Boats bt = new Boats();
         bt.setBoatLength(fishBoatsR.getBoatLength());
-        bt.setEngineSerialNumber(fishBoatsR.getEngineSerialNumber());
-        bt.setGpsSerialNumber(fishBoatsR.getGpsSerialNumber());
-        bt.setLifeJacketNumber(fishBoatsR.getLifeJacketNumber());
-        bt.setNumberOfAnchor(fishBoatsR.getNumberOfAnchor());
-        bt.setNumberOfRope(fishBoatsR.getNumberOfRope());
+        bt.setSneb(fishBoatsR.getEngineSerialNumber());
+        bt.setSneg(fishBoatsR.getGpsSerialNumber());
+        bt.setLifeJacket(fishBoatsR.getLifeJacketNumber());
+        bt.setNoAnchor(fishBoatsR.getNumberOfAnchor());
+        bt.setNoOfRope(fishBoatsR.getNumberOfRope());
         bt.setType("fish");
         boatsRepos.save(bt);
 

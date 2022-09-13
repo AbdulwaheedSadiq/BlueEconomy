@@ -21,17 +21,17 @@ public class Boats {
     @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
     @Column(name = "boat_id")
     private UUID boatId;
-    private String engineSerialNumber;
-    private String gpsSerialNumber;
-    private String lifeJacketNumber;
+    private String sneb;
+    private String sneg;
+    private String lifeJacket;
     private String boatLength;
     private String type;
     @Column(name = "boat_value",nullable = true)
-    private Integer cost;
+    private Integer boatPrice;
     @Column(name = "number_of_anchor",nullable = true)
-    private Integer numberOfAnchor;
+    private Integer noAnchor;
     @Column(name = "number_of_rope",nullable = true)
-    private Integer numberOfRope;
+    private Integer noOfRope;
     private String status;
 
 
