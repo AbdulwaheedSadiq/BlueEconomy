@@ -69,6 +69,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers("/FishermansGroup/**").permitAll()
                 .antMatchers("/LoanBoat/**").permitAll()
                 .antMatchers("/Payments/**").permitAll()
+                .antMatchers("/").permitAll()
 //                .antMatchers("/swagger.ui.html/**")
 //                .antMatchers("/drivingPermit/**").permitAll()
 
