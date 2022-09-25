@@ -21,6 +21,10 @@ public class FishermansGroup {
     @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
     @Column(name = "fishermansGroup_id")
     private UUID fishermansGroupId;
+    private String crewName;
+    private String physicalAddress;
+    private String district;
+    private String region;
     private String groupLocation;
     private String groupAttachment;
 }

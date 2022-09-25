@@ -32,12 +32,12 @@ public class FishermansGroupMembersController {
         List<FishermansGroupMembers> fs = fishermansGroupMembersServices.selectAllFishermansGroupMembers();
         return new ResponseEntity<>(fs,HttpStatus.ACCEPTED);
     }
-//
-//    @GetMapping("/findFishermansGroupMembersById/{id}")
-//    public ResponseEntity<FishermansGroupMembers> findFishermansGroupMembersById(@PathVariable UUID id){
-//        FishermansGroupMembers fs = fishermansGroupMembersServices.findFishermansGroupMembersById(id);
-//        return new ResponseEntity<>(fs,HttpStatus.ACCEPTED);
-//    }
+
+    @GetMapping("/findFishermansGroupMembersById/{id}")
+    public ResponseEntity<FishermansGroupMembers> findFishermansGroupMembersById(@PathVariable UUID id){
+        FishermansGroupMembers fs = fishermansGroupMembersServices.findFishermansGroupMembersId(id);
+        return new ResponseEntity<>(fs,HttpStatus.ACCEPTED);
+    }
 
     @PutMapping("/updateFishermansGroupMembers")
     public ResponseEntity<FishermansGroupMembers> updateFishermansGroupMembers(@RequestBody FishermansGroupMembers fs){

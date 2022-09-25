@@ -1,5 +1,6 @@
 package com.example.BE.Services;
 
+import com.example.BE.ExceptionsHandling.findFishermansGroupMembersByGroupMembersIdIdNotFoundException;
 import com.example.BE.Models.FishermansGroupMembers;
 import com.example.BE.Repos.FishermansGroupMembersRepos;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,9 +27,9 @@ public class FishermansGroupMembersServices {
         return fishermansGroupMembersRepos.findAll();
     }
 
-//    public Boats findFishermansGroupMembersId(UUID id){
-//        return fishermansGroupMembersRepos.findFishermansGroupMembersId(id).orElseThrow(()-> new findFishermansGroupMembersIdNotFoundException("The FishermansGroupMembers Information are not found"));
-//    }
+    public FishermansGroupMembers findFishermansGroupMembersId(UUID id){
+        return fishermansGroupMembersRepos.findFishermansGroupMembersByGroupMembersId(id).orElseThrow(()-> new findFishermansGroupMembersByGroupMembersIdIdNotFoundException("The FishermansGroupMembers Information are not found"));
+    }
 
     @Transactional
     public FishermansGroupMembers UpdateFishermansGroupMembers(FishermansGroupMembers fishermansGroupMembers){
