@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.mail.MessagingException;
+import java.io.UnsupportedEncodingException;
 import java.util.List;
 import java.util.UUID;
 
@@ -22,7 +24,7 @@ public class SuppliersController {
     }
 
     @PostMapping("/insertSuppliers")
-    public ResponseEntity<Suppliers> insertSuppliers(@RequestBody Suppliers suppliers){
+    public ResponseEntity<Suppliers> insertSuppliers(@RequestBody Suppliers suppliers) throws MessagingException, UnsupportedEncodingException {
         Suppliers suppliers1 = suppliersServices.insertSuppliers(suppliers);
         return new ResponseEntity<>(suppliers1, HttpStatus.CREATED);
     }

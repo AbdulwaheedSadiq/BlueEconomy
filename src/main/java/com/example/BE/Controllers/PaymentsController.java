@@ -1,6 +1,7 @@
 package com.example.BE.Controllers;
 
 import com.example.BE.Models.Payments;
+import com.example.BE.Request.PaymentRequest;
 import com.example.BE.Services.PaymentsServices;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -41,9 +42,9 @@ public class PaymentsController {
 //    }
 
     @PutMapping("/updatePayments")
-    public ResponseEntity<Payments> updatePayments(@RequestBody Payments p){
-        Payments p1 = paymentsServices.UpdatePayments(p);
-        return new ResponseEntity<>(p1,HttpStatus.OK);
+    public ResponseEntity<?> UpdatePaymentsById(@RequestBody PaymentRequest paymentRequest){
+      paymentsServices.UpdatePaymentsById(paymentRequest);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
     @DeleteMapping("/deletePaymentsByPaymentsId/{id}")

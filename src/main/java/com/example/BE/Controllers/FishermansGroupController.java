@@ -32,15 +32,22 @@ public class FishermansGroupController {
     }
 
     @PostMapping("/insertFishermansGroup")
-    public ResponseEntity<FishermansGroup> insertFishermansGroup(@ModelAttribute FishermansGroup fishermansGroup,@RequestBody MultipartFile groupAttachmentFile) throws IOException {
-        String attachmentName = StringUtils.cleanPath(groupAttachmentFile.getOriginalFilename());
-
-        fishermansGroup.setGroupAttachment("/BE/Documents/"+attachmentName);
-
-        Files.copy(groupAttachmentFile.getInputStream(),this.root.resolve(attachmentName),StandardCopyOption.REPLACE_EXISTING);
+    public ResponseEntity<FishermansGroup> insertFishermansGroup(@RequestBody FishermansGroup fishermansGroup) {
         FishermansGroup fs = fishermansGroupServices.insertFishermansGroup(fishermansGroup);
         return new ResponseEntity<>(fs, HttpStatus.CREATED);
     }
+
+
+//    @PostMapping("/insertFishermansGroup")
+//    public ResponseEntity<FishermansGroup> insertFishermansGroup(@ModelAttribute FishermansGroup fishermansGroup,@RequestBody MultipartFile groupAttachmentFile) throws IOException {
+//        String attachmentName = StringUtils.cleanPath(groupAttachmentFile.getOriginalFilename());
+//
+//        fishermansGroup.setGroupAttachment("/BE/Documents/"+attachmentName);
+//
+//        Files.copy(groupAttachmentFile.getInputStream(),this.root.resolve(attachmentName),StandardCopyOption.REPLACE_EXISTING);
+//        FishermansGroup fs = fishermansGroupServices.insertFishermansGroup(fishermansGroup);
+//        return new ResponseEntity<>(fs, HttpStatus.CREATED);
+//    }
 
     @GetMapping("/findAllFishermansGroup")
     public ResponseEntity<List<FishermansGroup>> findAllFishermansGroup(){
