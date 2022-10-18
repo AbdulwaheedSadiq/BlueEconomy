@@ -29,7 +29,7 @@ public class Suppliers {
     private String gender;
     private String physicalAddress;
     private String fromWhere;
-    private String phoneNumber;
+        private String phoneNumber;
     private String dob;
     private String email;
 

@@ -1,6 +1,7 @@
 package com.example.BE.Services;
 
 import com.example.BE.Models.LoanBoat;
+import com.example.BE.Models.Payments;
 import com.example.BE.Repos.BoatsRepos;
 import com.example.BE.Repos.LoanBoatRepos;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,10 +17,13 @@ public class LoanBoatServices {
     private LoanBoatRepos loanBoatRepos;
     private BoatsRepos boatsRepos;
 
+    private PaymentsServices paymentsServices;
+
     @Autowired
-    public LoanBoatServices(LoanBoatRepos loanBoatRepos, BoatsRepos boatsRepos) {
+    public LoanBoatServices(LoanBoatRepos loanBoatRepos, BoatsRepos boatsRepos, PaymentsServices paymentsServices) {
         this.loanBoatRepos = loanBoatRepos;
         this.boatsRepos = boatsRepos;
+        this.paymentsServices = paymentsServices;
     }
 
 //    public LoanBoat insertLoanBoat(LoanBoat loanBoat){
@@ -42,6 +46,8 @@ public class LoanBoatServices {
         String formatDate = df.format(Calendar.getInstance().getTime());
 
         Integer cost = boatsRepos.price(Bid);
+        loanBoat.setHiredBy("Waheed sadiq Masoud");
+        loanBoat.setStatus("NotPaid");
         loanBoat.setCreditCost(cost);
 
 
@@ -51,22 +57,40 @@ public class LoanBoatServices {
             if (myNo == 0){
                 if (lastNo == null){
                     myNo=+1;
-                    String code = "BE3"+Meter+myNo +SCode + formatDate;
+                    String code = "BE3."+Meter+myNo +SCode + formatDate;
 //                    loanBoat.setCreditCost(cost);
                     loanBoat.setMyNumber(myNo);
                     loanBoat.setBoatCodeNumberGenerated(code);
                     loanBoatRepos.save(loanBoat);
 
+
+                    //testing insertion in payments
+                    Payments p = new Payments();
+                    p.setAmmountCredited(cost);
+                    p.setFishermansGroup1(loanBoat.getFishermansGroup());
+                    p.setLoanBoat1(loanBoat);
+                    p.setStatus("NotYet");
+                    p.setAmmountDebited(0);
+                    paymentsServices.insertPayments(p);
+
                 }else{
                     int lastNo1= lastNo + 1;
 
-                    String code = "BE3"+Meter+lastNo1+SCode+ formatDate;
+                    String code = "BE3."+Meter+lastNo1+SCode+ formatDate;
 //                    System.out.println(Meter);
 //                    System.out.println(code);
 //                    loanBoat.setCreditCost(loanBoat.getBoats().getCost());
                     loanBoat.setMyNumber(lastNo1);
                     loanBoat.setBoatCodeNumberGenerated(code);
                     loanBoatRepos.save(loanBoat);
+
+                    //testing insertion in payments
+                    Payments p = new Payments();
+                    p.setAmmountCredited(cost);
+                    p.setFishermansGroup1(loanBoat.getFishermansGroup());
+                    p.setAmmountDebited(0);
+                    p.setLoanBoat1(loanBoat);
+                    paymentsServices.insertPayments(p);
                 }
 
             }else{
@@ -79,22 +103,38 @@ public class LoanBoatServices {
             if (myNo == 0){
                 if (lastNo == null){
                     myNo=+1;
-                    String code = "BE4"+Meter+myNo+SCode +formatDate;
+                    String code = "BE4."+Meter+myNo+SCode +formatDate;
 //                    loanBoat.setCreditCost(loanBoat.getBoats().getCost());
                     loanBoat.setMyNumber(myNo);
                     loanBoat.setBoatCodeNumberGenerated(code);
                     loanBoatRepos.save(loanBoat);
 
+                    //testing insertion in payments
+                    Payments p = new Payments();
+                    p.setAmmountCredited(cost);
+                    p.setFishermansGroup1(loanBoat.getFishermansGroup());
+                    p.setAmmountDebited(0);
+                    p.setLoanBoat1(loanBoat);
+                    paymentsServices.insertPayments(p);
                 }else{
                     int lastNo1= lastNo + 1;
 
-                    String code = "BE4"+Meter+lastNo1 +SCode +formatDate;
+                    String code = "BE4."+Meter+lastNo1 +SCode +formatDate;
 //                    System.out.println(Meter);
 //                    System.out.println(code);
 //                    loanBoat.setCreditCost(loanBoat.getBoats().getCost());
                     loanBoat.setMyNumber(lastNo1);
                     loanBoat.setBoatCodeNumberGenerated(code);
+
                     loanBoatRepos.save(loanBoat);
+
+                    //testing insertion in payments
+                    Payments p = new Payments();
+                    p.setAmmountCredited(cost);
+                    p.setFishermansGroup1(loanBoat.getFishermansGroup());
+                    p.setLoanBoat1(loanBoat);
+                    p.setAmmountDebited(0);
+                    paymentsServices.insertPayments(p);
                 }
 
             }else{

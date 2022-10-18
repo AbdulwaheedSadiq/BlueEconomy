@@ -22,15 +22,15 @@ public class Payments {
     @Column(name = "payments_id")
     private UUID paymentsId;
     private String status;
-    private Float ammountCredited;
-    private Float ammountDebited;
+    private Integer ammountCredited;
+    private Integer ammountDebited;
     private String paidBy;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.MERGE)
     @JoinColumn(name = "fishermansGroup_id",referencedColumnName = "fishermansGroup_id")
     private FishermansGroup fishermansGroup1;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne(cascade = CascadeType.MERGE)
     @JoinColumn(name = "loanBoat_id",referencedColumnName = "loanBoat_id")
     private LoanBoat loanBoat1;
 

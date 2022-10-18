@@ -9,12 +9,13 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class FishBoatsReq {
-    private String engineSerialNumber;
-    private String gpsSerialNumber;
-    private String lifeJacketNumber;
+    private String sneb;
+    private String sneg;
+    private String lifeJacket;
     private String boatLength;
     private String type;
-    private Integer numberOfAnchor;
-    private Integer numberOfRope;
-    private String numberOfTraps;
+    private Integer boatPrice;
+    private Integer noOfAnchor;
+    private Integer noOfRope;
+    private String noOfTraps;
 }
